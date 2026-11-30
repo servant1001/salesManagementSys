@@ -77,10 +77,14 @@
 
                 <div class="payment-panel">
                     <label class="payment-label">付款方式</label>
-                    <el-select v-model="selectedPayment" placeholder="選擇付款方式" class="payment-select">
-                        <el-option v-for="method in paymentOptions" :key="method.value" :label="method.label"
-                            :value="method.value" />
-                    </el-select>
+                    <div class="payment-options" role="group" aria-label="付款方式">
+                        <button v-for="method in paymentOptions" :key="method.value" type="button"
+                            class="payment-option" :class="{ 'is-selected': selectedPayment === method.value }"
+                            :aria-pressed="selectedPayment === method.value"
+                            @click="selectedPayment = method.value">
+                            <span class="payment-option__label">{{ method.label }}</span>
+                        </button>
+                    </div>
                     <p v-if="showPaymentError" class="payment-error">
                         請先選擇付款方式後再確認結帳。
                     </p>
@@ -836,8 +840,56 @@ onMounted(() => {
     font-weight: 600;
 }
 
-.payment-select {
-    width: 100%;
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+    gap: 10px;
+}
+
+.payment-option {
+    min-height: 52px;
+    padding: 10px 12px;
+    border: 1px solid rgba(20, 36, 58, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--heading-color);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease,
+        color 0.18s ease;
+}
+
+.payment-option:hover,
+.payment-option:focus-visible {
+    transform: translateY(-1px);
+    border-color: rgba(185, 120, 55, 0.42);
+    background: rgba(255, 250, 243, 0.98);
+    outline: none;
+    box-shadow: 0 8px 18px rgba(20, 36, 58, 0.1);
+}
+
+.payment-option.is-selected {
+    border-color: rgba(185, 120, 55, 0.76);
+    background:
+        radial-gradient(circle at top right, rgba(240, 201, 152, 0.42), transparent 56%),
+        linear-gradient(135deg, #112842, #183656);
+    color: #f7fbff;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 10px 22px rgba(16, 36, 60, 0.18);
+}
+
+.payment-option.is-selected:hover,
+.payment-option.is-selected:focus-visible {
+    border-color: #d6a46b;
+    background:
+        radial-gradient(circle at top right, rgba(240, 201, 152, 0.5), transparent 56%),
+        linear-gradient(135deg, #10243c, #21456d);
 }
 
 .payment-note {
@@ -1352,7 +1404,6 @@ onMounted(() => {
 }
 
 :deep(.el-input__wrapper.is-focus),
-:deep(.el-select__wrapper.is-focused),
 :deep(.el-textarea__inner:focus) {
     box-shadow:
         0 0 0 1px #b97837 inset,

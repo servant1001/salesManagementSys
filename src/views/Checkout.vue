@@ -209,7 +209,8 @@
                     </template>
                 </el-table-column>
 
-                <el-table-column label="操作" width="128" align="center">
+                <el-table-column label="操作" width="104" align="center" fixed="right"
+                    class-name="checkout-operation-column">
                     <template #default="{ row, $index }">
                         <div class="row-action-stack">
                             <el-button type="primary" size="small"
@@ -1086,9 +1087,13 @@ onMounted(() => {
     background: transparent;
 }
 
-:deep(.checkout-table .el-table__fixed),
-:deep(.checkout-table .el-table__fixed-right) {
+:deep(.checkout-table .el-table__fixed) {
     box-shadow: none;
+}
+
+:deep(.checkout-table .el-table__fixed-right) {
+    border-left: 1px solid var(--surface-border);
+    box-shadow: -10px 0 22px rgba(16, 36, 60, 0.1);
 }
 
 :deep(.checkout-table .el-table__fixed-body-wrapper td),
@@ -1302,7 +1307,10 @@ onMounted(() => {
 }
 
 .row-action-btn {
-    width: 100%;
+    width: 72px;
+    align-self: center;
+    padding-right: 8px;
+    padding-left: 8px;
 }
 
 .checkout-row-btn {

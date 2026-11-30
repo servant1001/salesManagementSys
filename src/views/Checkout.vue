@@ -38,7 +38,7 @@
                 </div>
 
                 <div class="manual-entry">
-                    <el-input v-model="manualGtin" placeholder="輸入商品編號或 GTIN" class="manual-input"
+                    <el-input ref="manualInputRef" v-model="manualGtin" placeholder="輸入商品編號或 GTIN" class="manual-input"
                         @keyup.enter="addManualItem" />
                     <el-input-number v-model.number="manualQuantity" :min="1" class="manual-quantity"
                         @keyup.enter="addManualItem" />
@@ -291,7 +291,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import Scanner from "@/components/Scanner.vue";
 import { Picture } from "@element-plus/icons-vue";
 import { ElMessage } from "element-plus";
@@ -337,6 +337,7 @@ const products = ref<Record<string, Product>>({});
 const selectedPayment = ref("");
 const showPaymentError = ref(false);
 const manualGtin = ref("");
+const manualInputRef = ref<{ focus: () => void } | null>(null);
 const manualQuantity = ref(1);
 const showAddDialog = ref(false);
 const showImagePreviewDialog = ref(false);
@@ -647,8 +648,14 @@ function confirmAddManualItem() {
     resetManualItem();
 }
 
-onMounted(async () => {
-    await loadProducts();
+async function focusManualInput() {
+    await nextTick();
+    manualInputRef.value?.focus();
+}
+
+onMounted(() => {
+    void focusManualInput();
+    void loadProducts();
 });
 </script>
 
